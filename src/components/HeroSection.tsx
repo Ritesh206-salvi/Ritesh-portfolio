@@ -21,7 +21,6 @@ const HeroSection = () => {
       return;
     }
 
-    // Mobile browsers only allow unmuting when it happens directly from a user tap.
     video.muted = false;
     video.volume = 1;
 
@@ -39,30 +38,17 @@ const HeroSection = () => {
       <video
         ref={videoRef}
         autoPlay
-        muted={!isSoundEnabled}
         playsInline
         preload="auto"
+        onPlay={() => setIsSoundEnabled(!videoRef.current?.muted)}
         className="absolute inset-0 h-full w-full object-cover object-[center_16%]"
       >
-        <source src="/final-hero-background.mp4" type="video/mp4" />
+        <source src="/hero-background.mp4" type="video/mp4" />
       </video>
 
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.04),transparent_28%),linear-gradient(135deg,#050505_0%,rgba(12,12,12,0.12)_45%,rgba(17,19,24,0.08)_100%)]" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/24 via-black/8 to-black/8" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/18" />
-
-      {!isSoundEnabled && (
-        <div className="absolute inset-x-0 bottom-24 z-20 flex justify-center px-6 sm:bottom-28">
-          <button
-            type="button"
-            onClick={toggleSound}
-            aria-label="Tap to enable background video sound"
-            className="min-h-11 rounded-full border border-white/40 bg-black/50 px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-white shadow-lg backdrop-blur-md transition hover:scale-[1.03] hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
-          >
-            Tap to enable sound
-          </button>
-        </div>
-      )}
 
       <div className="relative z-10 flex h-full flex-col">
         <FadeIn delay={0} y={-20} className="relative">
@@ -137,7 +123,7 @@ const HeroSection = () => {
             aria-label={isSoundEnabled ? 'Mute background video' : 'Play background video sound'}
             className="rounded-full border border-white/25 bg-black/30 px-3 py-2 text-[10px] font-medium uppercase tracking-[0.16em] text-white/90 backdrop-blur-md transition hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:px-4 sm:text-xs"
           >
-            {isSoundEnabled ? 'Mute sound' : 'Sound off'}
+            {isSoundEnabled ? 'Mute sound' : 'Sound on'}
           </button>
 
         </div>
